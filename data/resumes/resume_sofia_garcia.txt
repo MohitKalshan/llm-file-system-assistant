@@ -1,0 +1,19 @@
+Sofia Garcia
+UX Designer | sofia.garcia@example.com | Madrid, Spain
+
+SUMMARY
+Product designer with 5 years of experience in user research and design systems.
+
+SKILLS
+Figma, Sketch, Adobe XD, User Research, Usability Testing, Prototyping, HTML, CSS, Accessibility (WCAG)
+
+EXPERIENCE
+Senior UX Designer, Vela Travel (2022 - Present)
+- Led a redesign of the booking flow that raised mobile conversion by 15%.
+- Built and maintained the company design system used by 6 product teams.
+
+UX Designer, Pixel & Co (2020 - 2022)
+- Ran 40+ usability tests and turned findings into prioritized design changes.
+
+EDUCATION
+B.A. Interaction Design, Universidad Complutense de Madrid, 2020

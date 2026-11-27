@@ -23,11 +23,18 @@ Assistant: Jane Smith and John Doe mention Python experience.
 ```
 llm-file-system-assistant/
 ├── data/
-│   ├── resumes/                  # sample resumes (fictional)
+│   ├── resumes/                  # 8 fictional sample resumes
 │   │   ├── resume_alex_chen.txt
+│   │   ├── resume_david_kim.pdf
+│   │   ├── resume_emily_brown.docx
 │   │   ├── resume_jane_smith.docx
-│   │   └── resume_john_doe.pdf
+│   │   ├── resume_john_doe.pdf
+│   │   ├── resume_marcus_johnson.docx
+│   │   ├── resume_priya_patel.pdf
+│   │   └── resume_sofia_garcia.txt
 │   └── summaries/                # summaries written by the assistant
+├── docs/
+│   └── DEMO.md                   # script for the demo video
 ├── src/llm_file_system_assistant/
 │   ├── __init__.py               # entry point for the command
 │   ├── fs_tools.py               # Part A: file system tools
@@ -35,17 +42,32 @@ llm-file-system-assistant/
 ├── tests/
 │   └── test_fs_tools.py
 ├── .env.example
-└── pyproject.toml
+├── pyproject.toml
+└── requirements.txt              # for pip users
 ```
 
 ## Setup
 
-You need Python 3.13+, [uv](https://docs.astral.sh/uv/) and a free Gemini API key from https://aistudio.google.com/apikey.
+You need Python 3.13+ and a free Gemini API key from https://aistudio.google.com/apikey.
+
+**With [uv](https://docs.astral.sh/uv/) (recommended):**
 
 ```bash
 uv sync                  # install dependencies
 cp .env.example .env     # then paste your key into .env
 ```
+
+**With pip:**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pip install -e .                 # installs the llm-file-system-assistant command
+cp .env.example .env
+```
+
+With pip, drop the `uv run` prefix from the commands below.
 
 `.env`:
 
@@ -64,6 +86,8 @@ uv run llm-file-system-assistant "Create a summary file for resume_john_doe.pdf"
 ```
 
 The last command writes `data/summaries/resume_john_doe_summary.md`.
+
+With the sample data, the Python search should return John Doe, Jane Smith, Priya Patel and David Kim. The other four resumes don't mention Python, so you can check that the search excludes them.
 
 Or start an interactive chat (type `exit` to quit):
 
@@ -113,6 +137,12 @@ Set these in `.env`:
   - A per-day limit: Google's message says "per day". Wait for the reset, or switch to another model with `GEMINI_MODEL`, since each model has its own quota.
   - One question can use several requests, because each round of tool calls is one request. Check your usage at https://ai.dev/rate-limit.
 - **`503` "high demand":** the model is temporarily overloaded. Try again later or use another model.
+
+## Demo video
+
+Watch a 2–3 minute walkthrough of tool calling in action: _add link here_
+
+The script and shot list are in [docs/DEMO.md](docs/DEMO.md).
 
 ## Tests
 

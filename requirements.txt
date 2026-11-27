@@ -1,0 +1,8 @@
+# Runtime dependencies (versions match uv.lock)
+openai==3.60.0          # OpenAI-compatible client, pointed at the Gemini API
+pymupdf==2.2            # PDF text extraction
+python-docx==1.2.0      # DOCX text extraction
+python-dotenv==1.2.4    # loads GEMINI_API_KEY from .env
+
+# Development
+pytest==9.2.0

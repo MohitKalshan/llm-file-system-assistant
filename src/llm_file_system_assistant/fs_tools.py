@@ -26,7 +26,17 @@ def _extract_text(path: Path) -> str:
 
 
 def read_file(filepath: str) -> dict:
-    """Read a resume file and return its text content and metadata."""
+    """Read a resume file and return its text content and metadata.
+
+    Args:
+        filepath: Path to a .pdf, .docx or .txt file.
+
+    Returns:
+        On success: {"success": True, "content": str, "metadata": {name, type,
+        size_bytes, modified, word_count}}.
+        On failure (missing file, unsupported type, unreadable file):
+        {"success": False, "error": str}.
+    """
     path = Path(filepath)
     if not path.is_file():
         return {"success": False, "error": f"File not found: {filepath}"}
@@ -49,7 +59,19 @@ def read_file(filepath: str) -> dict:
 
 
 def list_files(directory: str, extension: str = None) -> list:
-    """List files in a directory, optionally filtered by extension (e.g. '.pdf')."""
+    """List the files in a directory (not recursive).
+
+    Args:
+        directory: Folder to list.
+        extension: Optional filter such as ".pdf" or "pdf" (case-insensitive).
+
+    Returns:
+        A list of {name, path, size_bytes, modified}, sorted by name.
+
+    Raises:
+        FileNotFoundError: If the directory does not exist. The assistant
+        catches this and passes the error to the model.
+    """
     folder = Path(directory)
     if not folder.is_dir():
         raise FileNotFoundError(f"Directory not found: {directory}")
@@ -74,7 +96,18 @@ def list_files(directory: str, extension: str = None) -> list:
 
 
 def write_file(filepath: str, content: str) -> dict:
-    """Write text to a file, creating parent directories if needed."""
+    """Write text to a file (UTF-8), creating parent directories if needed.
+
+    An existing file at the same path is overwritten.
+
+    Args:
+        filepath: Destination path.
+        content: Text to write.
+
+    Returns:
+        {"success": True, "filepath": str, "bytes_written": int}, or
+        {"success": False, "error": str} if the write fails.
+    """
     try:
         path = Path(filepath)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -85,7 +118,18 @@ def write_file(filepath: str, content: str) -> dict:
 
 
 def search_in_file(filepath: str, keyword: str) -> dict:
-    """Case-insensitive keyword search. Each match includes the lines around it."""
+    """Search a resume for a keyword (case-insensitive).
+
+    Args:
+        filepath: Path to a .pdf, .docx or .txt file.
+        keyword: Word or phrase to look for. Must not be empty.
+
+    Returns:
+        {"success": True, "keyword": str, "match_count": int, "matches": [
+        {line_number, line, context}]}, where context is the matching line plus
+        the lines before and after it. Errors from read_file are passed through
+        as {"success": False, "error": str}.
+    """
     if not keyword.strip():
         return {"success": False, "error": "Keyword cannot be empty."}
 
