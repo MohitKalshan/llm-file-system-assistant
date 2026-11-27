@@ -1,0 +1,19 @@
+Alex Chen
+Frontend Developer | alex.chen@example.com | Toronto, ON
+
+SUMMARY
+Frontend developer with 4 years of experience building accessible web apps.
+
+SKILLS
+TypeScript, JavaScript, React, Next.js, CSS, Tailwind, Jest, Playwright, Figma
+
+EXPERIENCE
+Frontend Developer, Maple Fintech (2022 - Present)
+- Rebuilt the onboarding flow in React and Next.js, raising completion by 22%.
+- Introduced Playwright end-to-end tests across the checkout funnel.
+
+Web Developer, Studio North (2021 - 2022)
+- Built marketing sites for clients with a shared component library.
+
+EDUCATION
+Diploma, Computer Programming, Seneca College, 2021

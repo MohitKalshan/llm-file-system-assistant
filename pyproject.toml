@@ -1,0 +1,29 @@
+[project]
+name = "llm-file-system-assistant"
+version = "0.1.0"
+description = "LLM-Powered File System Assistant: an LLM that reads, lists, searches and writes resume files through function calling"
+readme = "README.md"
+authors = [
+    { name = "Mohit Kalshan", email = "mohitkalshan14.mk@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.14.0",
+    "openai>=3.60.0",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.2",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+llm-file-system-assistant = "llm_file_system_assistant:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
